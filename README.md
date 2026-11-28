@@ -7,7 +7,7 @@ VARA is a network-augmented vector autoregression that uses structured attention
 ```text
 .
 ├── vara/          # core model, likelihood, covariance, and estimation code
-├── scripts/       # experiment runners, plotting helpers, and setup utilities
+├── scripts/       # manuscript simulations, risk application, and reporting
 ├── data/          # small checked-in input data files
 ├── README.md
 ├── pyproject.toml
@@ -22,22 +22,10 @@ VARA is a network-augmented vector autoregression that uses structured attention
    pip install -r requirements.txt
    ```
 
-2. Run an experiment:
+2. Run one replication of the low-dimensional manuscript simulation:
 
    ```bash
-   python scripts/run_ecp_ray.py
-   ```
-
-3. Summarize a result file:
-
-   ```bash
-   python scripts/summarize_ecp.py outputs/results/results_coverage_@YYYY-MM-DD_HH.MM.SS.csv
-   ```
-
-4. Plot the checked-in varying-`p` example:
-
-   ```bash
-   python scripts/plot_varying_p.py
+   python scripts/run_full_simulation.py --settings low --T-list 100 --dist-list normal --R 1 --ray-num-cpus 1
    ```
 
 Scripts using the shared bootstrap write generated files under
@@ -92,7 +80,6 @@ where:
 
 - The reusable code lives in the `vara` package and can be imported directly from notebooks or other scripts.
 - The scripts directory is intentionally lightweight; it contains runnable entrypoints rather than a large CLI framework.
-- `data/varying_p.csv` is the small checked-in plotting example that used to live at the repository root.
 
 ## Forecasting API
 

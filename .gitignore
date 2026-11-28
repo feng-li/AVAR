@@ -5,13 +5,37 @@ __pycache__/
 docs/
 outputs/
 data/*
-!data/tourism/
 !data/DataMine/
-data/tourism/*
-!data/tourism/config.yaml
 data/DataMine/*
 !data/DataMine/config.yaml
 !data/DataMine/README.md
+/MAPPING.md
+/m5_vara_improvement_suggestions.md
+/tests/
+
+# Track the manuscript workflows and their script-level dependencies.
+/scripts/*
+!/scripts/__init__.py
+!/scripts/_bootstrap.py
+
+# Simulation tables, timing results, and pilot-size figure
+!/scripts/run_full_simulation.py
+!/scripts/make_simulation_tex_tables.py
+!/scripts/make_computational_cost_table.py
+!/scripts/plot_simulation_pilot_sensitivity.py
+
+# Accounting-Signal Risk data, benchmarks, VARA corrections, and reporting
+!/scripts/extract_datamine_21800.py
+!/scripts/datamine_paper_eta.py
+!/scripts/run_datamine_workflow.py
+!/scripts/run_datamine_har_vara.py
+!/scripts/run_datamine_lightgbm_vara.py
+!/scripts/run_datamine_garch_vara.py
+!/scripts/run_datamine_t_garch.py
+!/scripts/run_risk_study.py
+!/scripts/build_datamine_risk_paper_results.py
+!/scripts/plot_datamine_table5_mse.py
+
 results_coverage_@*.csv
 *.npz
 *.pdf
